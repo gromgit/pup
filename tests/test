@@ -5,6 +5,7 @@ flags=()
 cmds="${testdir}/cmds.txt"
 input="${testdir}/index.html"
 output="${testdir}/test_results.txt"
+fail_out="${testdir}/fail_results.txt"
 expected="${testdir}/expected_output.txt"
 trap 'rm -f "${output}"' EXIT
 
@@ -51,5 +52,11 @@ if [[ ${mode} == "update" ]]; then
   mv "${output}" "${expected}"
   echo "${expected} updated"
 else
-  diff "${expected}" "${output}" && echo "OK"
+  if diff -q "${expected}" "${output}"; then
+    echo "OK"
+  else
+    mv "${output}" "${fail_out}"
+    echo "FAIL OUTPUT: ${fail_out}"
+    exit 1
+  fi
 fi

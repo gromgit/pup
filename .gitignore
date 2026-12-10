@@ -2,5 +2,5 @@ pup
 dist/
 testpages/*
 tests/dump/
-tests/test_results.txt
+tests/*_results.txt
 robots.html
